@@ -1,8 +1,9 @@
 package com.automation.runners;
 
+import org.testng.annotations.DataProvider;
+
 import io.cucumber.testng.AbstractTestNGCucumberTests;
 import io.cucumber.testng.CucumberOptions;
-import org.testng.annotations.DataProvider;
 
 @CucumberOptions(
         features = "src/test/resources/features",
@@ -17,9 +18,7 @@ import org.testng.annotations.DataProvider;
                 "junit:target/cucumber-reports/cucumber.xml"
         },
         monochrome = true,
-        publish = false,
-        tags = "@contact"
-)
+        publish = false)
 public class TestRunner extends AbstractTestNGCucumberTests {
 
     @Override

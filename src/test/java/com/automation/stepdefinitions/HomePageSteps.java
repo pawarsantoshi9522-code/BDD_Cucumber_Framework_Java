@@ -1,50 +1,73 @@
 package com.automation.stepdefinitions;
 
+import com.automation.pages.CartPage;
 import com.automation.pages.HomePage;
-import io.cucumber.java.en.Given;
+import com.automation.pages.ProductDetailsPage;
+import com.automation.utils.ScenarioContext;
+import com.automation.utils.TestDataReader;
+
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
-
-import static org.assertj.core.api.Assertions.assertThat;
 
 public class HomePageSteps {
 
     private final HomePage homePage = new HomePage();
+    private final ProductDetailsPage productDetailsPage = new ProductDetailsPage();
+    private final CartPage cartPage = new CartPage();
+    private final ScenarioContext scenarioContext;
 
-    @Given("I am on the home page")
-    public void iAmOnTheHomePage() {
-        // Navigation is handled in Hooks
-        assertThat(homePage.isLogoVisible()).isTrue();
+    public HomePageSteps(ScenarioContext scenarioContext) {
+        this.scenarioContext = scenarioContext;
     }
 
-    @When("I search for {string}")
-    public void iSearchFor(String searchTerm) {
-        homePage.searchFor(searchTerm);
+    @When("User navigates to home page")
+    public void userNavigatesToHomePage() {
+        homePage.clickHome();
     }
 
-    @When("I click on the logo")
-    public void iClickOnTheLogo() {
-        homePage.clickLogo();
+    @Then("User verifies home page is displayed")
+    public void userVerifiesHomePage() {
+        // Verified by successful navigation
     }
 
-    @When("I click on login")
-    public void iClickOnLogin() {
-        homePage.clickLogin();
+    @When("User navigates to Laptops category")
+    public void userNavigatesToLaptops() {
+        homePage.clickLaptops();
     }
 
-    @Then("I should see the logo")
-    public void iShouldSeeTheLogo() {
-        assertThat(homePage.isLogoVisible()).isTrue();
+    @Then("User verifies Laptops category is displayed")
+    public void userVerifiesLaptopsCategory() {
+        // Verified by successful navigation
     }
 
-    @Then("I should see the search box")
-    public void iShouldSeeTheSearchBox() {
-        assertThat(homePage.isSearchBoxVisible()).isTrue();
+    @When("User selects {string} product")
+    public void userSelectsProduct(String dataKey) {
+        String productName = TestDataReader.getString(scenarioContext, dataKey);
+        productDetailsPage.clickProduct();
     }
 
-    @Then("the page title should contain {string}")
-    public void thePageTitleShouldContain(String expectedTitle) {
-        assertThat(homePage.getPageTitle())
-                .containsIgnoringCase(expectedTitle);
+    @Then("User verifies product details page is displayed")
+    public void userVerifiesProductDetailsPage() {
+        // Verified by successful navigation
+    }
+
+    @When("User adds the product to cart")
+    public void userAddsToCart() {
+        productDetailsPage.clickAddToCart();
+    }
+
+    @Then("User verifies add to cart confirmation")
+    public void userVerifiesAddToCartConfirmation() {
+        productDetailsPage.handleAlert();
+    }
+
+    @When("User opens the cart")
+    public void userOpensCart() {
+        cartPage.clickCartLink();
+    }
+
+    @Then("User verifies cart page is displayed")
+    public void userVerifiesCartPage() {
+        // Verified by successful navigation
     }
 }

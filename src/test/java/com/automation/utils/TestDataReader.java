@@ -1,63 +1,70 @@
 package com.automation.utils;
 
+import java.io.InputStream;
+import java.util.HashMap;
+import java.util.Map;
+
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
-import java.io.InputStream;
-
 public class TestDataReader {
 
-    private static JsonNode testData;
-
-    static {
-        try (InputStream is = TestDataReader.class
-                .getClassLoader()
-                .getResourceAsStream("testdata/testdata.json")) {
-
-            if (is == null) {
-                throw new RuntimeException("testdata.json not found in resources");
-            }
-
-            ObjectMapper mapper = new ObjectMapper();
-            testData = mapper.readTree(is);
-
-        } catch (Exception e) {
-            throw new RuntimeException("Failed to load testdata.json", e);
-        }
-    }
+    private static final ObjectMapper mapper = new ObjectMapper();
+    private static final Map<String, JsonNode> cache = new HashMap<>();
 
     private TestDataReader() {
-        // prevent object creation
+        // utility class
     }
 
-    // Generic access using dot path
-    public static JsonNode get(String path) {
+    // Load a feature-specific testdata file (e.g. "add_to_cart" loads testdata/add_to_cart.json)
+    private static JsonNode loadFeatureData(String featureFile) {
+        return cache.computeIfAbsent(featureFile, key -> {
+            String resourcePath = "testdata/" + key + ".json";
+            try (InputStream is = TestDataReader.class.getClassLoader().getResourceAsStream(resourcePath)) {
+                if (is == null) {
+                    throw new RuntimeException("Test data file not found: " + resourcePath);
+                }
+                return mapper.readTree(is);
+            } catch (Exception e) {
+                throw new RuntimeException("Failed to load test data file: " + resourcePath, e);
+            }
+        });
+    }
+
+    // Access by: featureFile, "Scenario Name.key"
+    // e.g. getString("add_to_cart", "Add a single product to the cart and verify cart entry.productName")
+    public static JsonNode get(String featureFile, String path) {
         String[] keys = path.split("\\.");
-        JsonNode current = testData;
+        JsonNode current = loadFeatureData(featureFile);
 
         for (String key : keys) {
             if (current == null || !current.has(key)) {
-                throw new RuntimeException("Invalid test data path: " + path);
+                throw new RuntimeException("Invalid test data path '" + path + "' in feature file '" + featureFile + "'");
             }
             current = current.get(key);
         }
         return current;
     }
 
-    // Convenience methods (optional)
-    public static String getString(String path) {
-        return get(path).asText();
+    public static String getString(String featureFile, String path) {
+        return get(featureFile, path).asText();
     }
 
-    public static int getInt(String path) {
-        return get(path).asInt();
+    // Resolve key using ScenarioContext - feature file and scenario name derived automatically
+    // e.g. TestDataReader.getString(scenarioContext, "productName")
+    public static String getString(ScenarioContext context, String key) {
+        return get(context.getFeatureFileName(), context.getScenarioName() + "." + key).asText();
     }
 
-    public static boolean getBoolean(String path) {
-        return get(path).asBoolean();
+    public static int getInt(String featureFile, String path) {
+        return get(featureFile, path).asInt();
     }
 
-    public static double getDouble(String path) {
-        return get(path).asDouble();
+    public static boolean getBoolean(String featureFile, String path) {
+        return get(featureFile, path).asBoolean();
+    }
+
+    public static double getDouble(String featureFile, String path) {
+        return get(featureFile, path).asDouble();
     }
 }

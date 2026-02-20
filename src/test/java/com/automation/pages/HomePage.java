@@ -2,40 +2,15 @@ package com.automation.pages;
 
 public class HomePage extends BasePage {
 
-    public HomePage() {
-        super();
+    public void open(String url) {
+        page.navigate(url);
     }
 
-    // ---------- User Actions ----------
-
-    public void searchFor(String searchTerm) {
-        fill("homePage.searchBox", searchTerm);
-        click("homePage.searchButton");
+    public void clickHome() {
+        click("HomePage.home");
     }
 
-    public void clickLogo() {
-        click("homePage.logo");
+    public void clickLaptops() {
+        click("HomePage.laptops");
     }
-
-    public void clickLogin() {
-        click("homePage.loginLink");
-    }
-
-    // ---------- Page State ----------
-
-    public boolean isLogoVisible() {
-        return isVisible("homePage.logo");
-    }
-
-    public boolean isSearchBoxVisible() {
-        return isVisible("homePage.searchBox");
-    }
-
-    public String getPageTitle() {
-        return getTitle();
-    }
-
-
-    
-
 }

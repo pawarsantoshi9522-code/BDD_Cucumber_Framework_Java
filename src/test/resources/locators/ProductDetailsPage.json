@@ -1,0 +1,4 @@
+{
+  "productName": "text=Sony vaio i5",
+  "addToCartButton": "a[onclick*='addToCart']"
+}

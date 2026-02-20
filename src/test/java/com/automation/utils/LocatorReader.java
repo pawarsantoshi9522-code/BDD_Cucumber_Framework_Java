@@ -1,28 +1,44 @@
 package com.automation.utils;
 
+import java.io.InputStream;
+import java.util.HashMap;
+import java.util.Map;
+
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
-import java.io.InputStream;
-
 public class LocatorReader {
 
-    private static JsonNode locators;
+    private static final Map<String, JsonNode> pageLocators = new HashMap<>();
+    private static final String[] PAGE_FILES = {
+            "HomePage.json",
+            "ProductDetailsPage.json",
+            "CartPage.json"
+    };
 
     static {
-        try (InputStream is = LocatorReader.class
-                .getClassLoader()
-                .getResourceAsStream("testdata/locators.json")) {
+        try {
+            ObjectMapper mapper = new ObjectMapper();
+            
+            for (String pageFile : PAGE_FILES) {
+                try (InputStream is = LocatorReader.class
+                        .getClassLoader()
+                        .getResourceAsStream("locators/" + pageFile)) {
 
-            if (is == null) {
-                throw new RuntimeException("locators.json not found in resources");
+                    if (is != null) {
+                        String pageName = pageFile.replace(".json", "");
+                        JsonNode locators = mapper.readTree(is);
+                        pageLocators.put(pageName, locators);
+                    }
+                }
             }
 
-            ObjectMapper mapper = new ObjectMapper();
-            locators = mapper.readTree(is);
+            if (pageLocators.isEmpty()) {
+                throw new RuntimeException("No locator files found in testdata/locators/");
+            }
 
         } catch (Exception e) {
-            throw new RuntimeException("Failed to load locators.json", e);
+            throw new RuntimeException("Failed to load locator files", e);
         }
     }
 
@@ -30,18 +46,26 @@ public class LocatorReader {
         // utility class
     }
 
-    // Generic dot-path access
+    // Access locator by page.key format (e.g., "HomePage.home")
     public static String get(String path) {
-        String[] keys = path.split("\\.");
-        JsonNode current = locators;
-
-        for (String key : keys) {
-            if (current == null || !current.has(key)) {
-                throw new RuntimeException("Invalid locator path: " + path);
-            }
-            current = current.get(key);
+        String[] parts = path.split("\\.");
+        
+        if (parts.length < 2) {
+            throw new RuntimeException("Invalid locator path format: " + path + ". Use PageName.locatorKey");
         }
 
-        return current.asText();
+        String pageName = parts[0];
+        String locatorKey = parts[1];
+
+        JsonNode pageNode = pageLocators.get(pageName);
+        if (pageNode == null) {
+            throw new RuntimeException("Page locators not found: " + pageName);
+        }
+
+        if (!pageNode.has(locatorKey)) {
+            throw new RuntimeException("Locator not found: " + locatorKey + " in page: " + pageName);
+        }
+
+        return pageNode.get(locatorKey).asText();
     }
 }

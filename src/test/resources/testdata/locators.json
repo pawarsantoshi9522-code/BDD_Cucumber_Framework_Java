@@ -1,0 +1,60 @@
+{
+  "loginPage": {
+    "usernameInput": "//input[@id='loginUsername']",
+    "passwordInput": "//input[@id='loginPassword']",
+    "loginButton": "button[onclick='logIn()']"
+  },
+  "productDetailsPage": {
+    "productTitle": "h2.name",
+    "productPrice": "h3.price-container",
+    "addToCartButton": "a[onclick*='addToCart']",
+    "productDescription": "#more-information"
+  },
+  "cartPage": {
+    "placeOrderButton": "button[onclick*='placeOrder']",
+    "cartProductName": "#tbodyid td:nth-child(2)",
+    "cartProductPrice": "#tbodyid td:nth-child(3)",
+    "cartTableBody": "#tbodyid tr",
+    "deleteButton": "a[onclick*='deleteItem']",
+    "totalPrice": "#totalp"
+  },
+  "orderFormPage": {
+    "orderModal": "#orderModal",
+    "totalLabel": "#totalm",
+    "nameInput": "#name",
+    "countryInput": "#country",
+    "cityInput": "#city",
+    "creditCardInput": "#card",
+    "monthInput": "#month",
+    "yearInput": "#year",
+    "purchaseButton": "button[onclick='purchaseOrder()']",
+    "closeButton": ".modal-footer button[data-dismiss='modal']"
+  },
+  "orderConfirmationPage": {
+    "confirmationModal": ".sweet-alert",
+    "confirmationText": ".sweet-alert h2",
+    "confirmationDetails": ".sweet-alert .lead",
+    "okButton": ".sweet-alert button"
+  },
+  "common": {
+    "modalHeader": ".modal-header",
+    "modalBody": ".modal-body",
+    "modalFooter": ".modal-footer",
+    "alertDialog": ".alert",
+    "loadingSpinner": ".loader"
+  },
+  "signuppage": {
+    "usernameField": "#sign-username",
+    "passwordField": "#sign-password",
+    "signUp": "text=Sign up",
+    "close": "#login >> role=button[name=\"Close\"]"
+  },
+  "productdetailpage": {
+    "laptops": "#itemc",
+    "sonyVaioI5": "text=Sony vaio i5",
+    "alert": "__ALERT__",
+    "cart": "#cartur",
+    "element1": "text=Cart",
+    "home": "text=Home\n(current)"
+  }
+}

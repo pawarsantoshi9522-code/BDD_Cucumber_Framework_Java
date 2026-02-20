@@ -1,0 +1,35 @@
+{
+  "users": [
+    {
+      "username": "testuser1",
+      "password": "password123",
+      "email": "testuser1@example.com",
+      "role": "user"
+    },
+    {
+      "username": "admin",
+      "password": "admin123",
+      "email": "admin@example.com",
+      "role": "admin"
+    }
+  ],
+  "products": [
+    {
+      "id": 1,
+      "name": "Laptop",
+      "price": 999.99,
+      "category": "Electronics"
+    },
+    {
+      "id": 2,
+      "name": "Mouse",
+      "price": 29.99,
+      "category": "Electronics"
+    }
+  ],
+  "urls": {
+    "qa": "https://qa.example.com",
+    "staging": "https://staging.example.com",
+    "production": "https://example.com"
+  }
+}

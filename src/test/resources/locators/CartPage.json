@@ -1,3 +1,9 @@
 {
-  "cartLink": "text=Cart"
+  "cartLink": "a:has-text('Cart')",
+  "cartTable": "table",
+  "productName": "table tbody tr td:nth-child(2)",
+  "productPrice": "table tbody tr td:nth-child(3)",
+  "deleteButton": "a:has-text('Delete')",
+  "cartTotal": "h3",
+  "placeOrderButton": "button:has-text('Place Order')"
 }

@@ -1,0 +1,12 @@
+{
+  "contactLink": "//a[contains(text(), 'Contact')]",
+  "contactModal": "#exampleModal.show",
+  "contactEmailField": "#recipient-email",
+  "contactNameField": "#recipient-name",
+  "messageField": "#message-text",
+  "sendMessageButton": "//button[contains(text(), 'Send message')]",
+  "closeButton": "//button[contains(text(), 'Close')]",
+  "modalCloseIcon": "//button[contains(@class, 'btn-close')]",
+  "successAlert": "//div[contains(text(), 'Thanks for the message')]",
+  "modalBackdrop": ".modal-backdrop"
+}

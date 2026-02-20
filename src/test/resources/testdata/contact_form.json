@@ -1,0 +1,42 @@
+{
+  "User successfully submits contact form with valid data": {
+    "validEmail": "customer@example.com",
+    "validName": "Sarah Johnson",
+    "validMessage": "I am interested in your laptop products. Could you provide more details about warranty and specifications?"
+  },
+  "User closes contact modal without submitting": {
+    "validEmail": "test@demoblaze.com",
+    "validName": "John Smith",
+    "validMessage": "Just checking the contact form functionality"
+  },
+  "User attempts to submit contact form with empty email field": {
+    "validName": "Alice Brown",
+    "validMessage": "Testing form validation with empty email"
+  },
+  "User attempts to submit contact form with empty name field": {
+    "validEmail": "contact@test.com",
+    "validMessage": "Testing form validation with empty name field"
+  },
+  "User attempts to submit contact form with empty message field": {
+    "validEmail": "info@example.com",
+    "validName": "Mike Davis"
+  },
+  "User submits contact form with special characters in name": {
+    "specialEmail": "contact+test@example.com",
+    "specialName": "José García-López O'Brien",
+    "specialMessage": "Testing special characters: @#$%&*() in contact information"
+  },
+  "User can submit multiple contact forms in sequence": {
+    "firstEmail": "first@example.com",
+    "firstName": "Emma Wilson",
+    "firstMessage": "First inquiry about product availability",
+    "secondEmail": "second@example.com",
+    "secondName": "Oliver Martinez",
+    "secondMessage": "Second inquiry about shipping and delivery options"
+  },
+  "User can enter long text in message field": {
+    "validEmail": "support@example.com",
+    "validName": "Christopher Thompson",
+    "longMessage": "I am writing to inquire about your product range and services. I have been a loyal customer for several years and I am impressed with the quality of your products. I would like to discuss bulk order discounts and customization options. Please contact me at your earliest convenience. I look forward to hearing from you soon. Thank you for your time and attention to this matter."
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "checkoutModal": "div[id='orderModal']",
+  "totalDisplay": "div:has-text('Total:')",
+  "nameField": "input[id='recipient-email']",
+  "countryField": "input#country",
+  "cityField": "input#city",
+  "creditCardField": "input#card",
+  "monthField": "input#month",
+  "yearField": "input#year",
+  "purchaseButton": "button:has-text('Purchase')",
+  "closeButton": "button:has-text('Close')",
+  "orderConfirmationModal": "div.modal-content:has-text('Thank you')"
+}

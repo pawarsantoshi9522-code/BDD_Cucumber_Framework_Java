@@ -11,9 +11,14 @@ public class DriverFactory {
     // Create browser & page
     public static void init() {
         if (playwright == null) {
+            // GitHub Actions (and most CI systems) set CI=true automatically
+            // Run headless in pipeline, use config.properties value locally
+            boolean isCI = "true".equalsIgnoreCase(System.getenv("CI"));
+            boolean headless = isCI || Boolean.parseBoolean(ConfigReader.get("headless"));
+
             playwright = Playwright.create();
             browser = playwright.chromium().launch(
-                    new BrowserType.LaunchOptions().setHeadless(false)
+                    new BrowserType.LaunchOptions().setHeadless(headless)
             );
             page = browser.newPage();
         }

@@ -1,5 +1,7 @@
 package com.automation.runners;
 
+import com.automation.utils.ReportGenerator;
+import org.testng.annotations.AfterSuite;
 import org.testng.annotations.DataProvider;
 
 import io.cucumber.testng.AbstractTestNGCucumberTests;
@@ -25,5 +27,10 @@ public class TestRunner extends AbstractTestNGCucumberTests {
     @DataProvider(parallel = true)
     public Object[][] scenarios() {
         return super.scenarios();
+    }
+
+    @AfterSuite(alwaysRun = true)
+    public void uploadReportToSpurQuality() {
+        ReportGenerator.generate();
     }
 }

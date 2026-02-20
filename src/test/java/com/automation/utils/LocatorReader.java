@@ -13,7 +13,8 @@ public class LocatorReader {
     private static final String[] PAGE_FILES = {
             "HomePage.json",
             "ProductDetailsPage.json",
-            "CartPage.json"
+            "CartPage.json",
+            "ContactPage.json"
     };
 
     static {

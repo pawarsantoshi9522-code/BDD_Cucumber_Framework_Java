@@ -1,4 +1,7 @@
 {
-  "productName": "text=Sony vaio i5",
-  "addToCartButton": "a[onclick*='addToCart']"
+  "productName": "h2",
+  "productPrice": "h3",
+  "productDescription": "text.*Product description",
+  "addToCartButton": "a:has-text('Add to cart')",
+  "productImage": "div.list-group img"
 }

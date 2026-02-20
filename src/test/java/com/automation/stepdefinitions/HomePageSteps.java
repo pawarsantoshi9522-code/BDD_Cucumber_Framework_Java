@@ -40,10 +40,25 @@ public class HomePageSteps {
         // Verified by successful navigation
     }
 
+    @When("User navigates to Phones category")
+    public void userNavigatesToPhones() {
+        homePage.clickPhones();
+        try {
+            Thread.sleep(500);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
+    }
+
+    @Then("User verifies Phones category is displayed")
+    public void userVerifiesPhonesCategory() {
+        // Verified by successful navigation
+    }
+
     @When("User selects {string} product")
     public void userSelectsProduct(String dataKey) {
         String productName = TestDataReader.getString(scenarioContext, dataKey);
-        productDetailsPage.clickProduct();
+        homePage.selectProduct(productName);
     }
 
     @Then("User verifies product details page is displayed")

@@ -1,0 +1,12 @@
+{
+  "User successfully completes single product purchase": {
+    "productName": "Samsung galaxy s6",
+    "productPrice": "360",
+    "customerName": "John Doe",
+    "customerCountry": "USA",
+    "customerCity": "New York",
+    "customerCreditCard": "4532123456789012",
+    "customerMonth": "12",
+    "customerYear": "2027"
+  }
+}

@@ -17,4 +17,16 @@ public class ProductDetailsPage extends BasePage {
     public void handleAlert() {
         page.onceDialog(dialog -> dialog.accept());
     }
+
+    public String getProductPrice() {
+        return getText("ProductDetailsPage.productPrice");
+    }
+
+    public boolean isProductDetailsDisplayed() {
+        return isVisible("ProductDetailsPage.addToCartButton");
+    }
+
+    public String getProductName() {
+        return getText("ProductDetailsPage.productName");
+    }
 }

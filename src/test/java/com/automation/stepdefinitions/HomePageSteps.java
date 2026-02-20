@@ -43,7 +43,7 @@ public class HomePageSteps {
     @When("User selects {string} product")
     public void userSelectsProduct(String dataKey) {
         String productName = TestDataReader.getString(scenarioContext, dataKey);
-        productDetailsPage.clickProduct();
+        homePage.selectProduct(productName);
     }
 
     @Then("User verifies product details page is displayed")

@@ -13,4 +13,8 @@ public class HomePage extends BasePage {
     public void clickLaptops() {
         click("HomePage.laptops");
     }
+
+    public void selectProduct(String productName) {
+        page.click("text=" + productName);
+    }
 }

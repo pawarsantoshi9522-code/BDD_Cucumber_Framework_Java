@@ -1,4 +1,12 @@
 {
   "home": "text=Home",
-  "laptops": "#itemc"
+  "laptops": "#itemc",
+  "phones": "a:has-text('Phones')",
+  "monitors": "a:has-text('Monitors')",
+  "cartLink": "a:has-text('Cart')",
+  "contactLink": "a:has-text('Contact')",
+  "aboutUsLink": "a:has-text('About us')",
+  "loginLink": "a:has-text('Log in')",
+  "signupLink": "a:has-text('Sign up')",
+  "productByName": "h4 a:has-text('{productName}')"
 }

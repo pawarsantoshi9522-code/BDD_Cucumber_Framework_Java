@@ -1,0 +1,13 @@
+{
+  "contact": "@contact",
+  "cart": "@smoke", 
+  "purchase": "@purchase",
+  "add_to_cart": "@smoke",
+  "single_product_purchase": "@purchase",
+  "checkout": "@purchase",
+  "home": "@smoke",
+  "HomePage": "@smoke",
+  "CartPage": "@smoke",
+  "CheckoutPage": "@purchase",
+  "ProductDetailsPage": "@smoke"
+}

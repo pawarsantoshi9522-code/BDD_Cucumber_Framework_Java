@@ -29,32 +29,56 @@ A comprehensive end-to-end testing framework for e-commerce applications built w
 ## 📁 Project Structure
 
 ```
-Automation/
+DemoBlaze-AI-Automation-Framework/
 ├── src/test/
 │   ├── java/com/automation/
-│   │   ├── hooks/              # Test lifecycle hooks (Before/After)
-│   │   ├── pages/              # Page Object Model classes
-│   │   ├── runners/            # TestNG test runners
-│   │   ├── stepdefinitions/    # Cucumber step definitions
-│   │   └── utils/              # Utility and helper classes
+│   │   ├── hooks/                    # Test lifecycle hooks (Before/After)
+│   │   │   └── Hooks.java
+│   │   ├── pages/                    # Page Object Model classes
+│   │   │   ├── BasePage.java         # Base page with common functionality
+│   │   │   ├── HomePage.java         # Home page interactions
+│   │   │   ├── ProductDetailsPage.java # Product details page
+│   │   │   ├── CartPage.java         # Shopping cart page
+│   │   │   ├── CheckoutPage.java     # Checkout process page
+│   │   │   └── ContactPage.java      # Contact form page
+│   │   ├── runners/                  # TestNG test runners
+│   │   │   └── TestRunner.java
+│   │   ├── stepdefinitions/          # Cucumber step definitions
+│   │   │   ├── HomePageSteps.java    # Home page step definitions
+│   │   │   ├── SingleProductPurchaseSteps.java # Purchase workflow steps
+│   │   │   └── ContactFormSteps.java # Contact form steps
+│   │   └── utils/                    # Utility and helper classes
 │   └── resources/
-│       ├── config/             # Configuration files
-│       │   └── config.properties
-│       ├── features/           # Cucumber feature files (BDD scenarios)
-│       │   └── add_to_cart.feature
-│       ├── testdata/           # Test data files
-│       │   ├── locators.json   # Page element locators
-│       │   └── testdata.json   # Test input data
-│       ├── extent-config.xml   # Extent reporting configuration
-│       ├── logback-test.xml    # Logging configuration
-│       └── testng.xml          # TestNG suite configuration
-├── target/                     # Build outputs and reports
-│   ├── cucumber-reports/       # Cucumber HTML/JSON/XML reports
-│   ├── screenshots/            # Test failure screenshots
-│   ├── videos/                 # Test execution videos
-│   └── surefire-reports/       # TestNG execution reports
-├── Documentation/              # Framework documentation
-└── requirements/               # Test requirements and specs
+│       ├── config/                   # Configuration files
+│       │   ├── config.properties     # Main configuration
+│       │   ├── executionConfig.json  # Execution settings
+│       │   └── SpurQualityConfig.json # Test management integration
+│       ├── features/                 # Cucumber feature files (BDD scenarios)
+│       │   ├── add_to_cart.feature   # Add to cart functionality
+│       │   ├── single_product_purchase.feature # End-to-end purchase
+│       │   └── contact_form.feature   # Contact form submission
+│       ├── locators/                 # Page element locators (JSON format)
+│       │   ├── HomePage.json         # Home page locators
+│       │   ├── ProductDetailsPage.json # Product details locators
+│       │   ├── CartPage.json         # Cart page locators
+│       │   ├── CheckoutPage.json     # Checkout page locators
+│       │   └── ContactPage.json      # Contact page locators
+│       ├── testdata/                 # Test data files
+│       │   ├── add_to_cart.json      # Add to cart test data
+│       │   ├── single_product_purchase.json # Purchase test data
+│       │   ├── contact_form.json     # Contact form test data
+│       │   └── testdata.json         # General test data
+│       ├── extent-config.xml         # Extent reporting configuration
+│       ├── extent.properties         # Extent report properties
+│       ├── logback-test.xml          # Logging configuration
+│       └── testng.xml                # TestNG suite configuration
+├── target/                           # Build outputs and reports
+│   ├── cucumber-reports/             # Cucumber HTML/JSON/XML reports
+│   ├── screenshots/                  # Test failure screenshots
+│   ├── videos/                       # Test execution videos
+│   └── surefire-reports/             # TestNG execution reports
+├── Documentation/                    # Framework documentation
+└── requirements/                     # Test requirements and specs
 ```
 
 ## 🚀 Quick Start
@@ -69,7 +93,7 @@ Automation/
 1. **Clone the repository:**
    ```bash
    git clone <your-repo-url>
-   cd Automation
+   cd DemoBlaze-AI-Automation-Framework
    ```
 
 2. **Install dependencies:**
@@ -154,6 +178,7 @@ timeout=30                       # Default timeout in seconds
 # Test Environment
 environment=qa                   # qa, staging, production
 test.data.path=src/test/resources/testdata
+locators.data.path=src/test/resources/locators
 
 # Reporting & Debugging
 screenshots.on.failure=true     # Capture screenshots on failures
@@ -161,9 +186,17 @@ video.recording=true             # Record test execution videos
 ```
 
 ### Test Data Management
-- **JSON Data**: `src/test/resources/testdata/testdata.json` - Test input data
-- **Locators**: `src/test/resources/testdata/locators.json` - Page element locators
-- **CSV Data**: `Add_to_Cart_Test_Cases.csv` - Structured test case data
+- **Test Data**: `src/test/resources/testdata/` - JSON files containing test input data
+  - `add_to_cart.json` - Cart functionality test data
+  - `single_product_purchase.json` - Purchase workflow test data
+  - `contact_form.json` - Contact form test data
+  - `testdata.json` - General test data
+- **Locators**: `src/test/resources/locators/` - Page-specific element locators
+  - `HomePage.json` - Home page element locators
+  - `ProductDetailsPage.json` - Product details page locators
+  - `CartPage.json` - Shopping cart page locators
+  - `CheckoutPage.json` - Checkout page locators
+  - `ContactPage.json` - Contact form page locators
 
 ## 📊 Test Reporting
 
@@ -249,7 +282,7 @@ public void searchResultsShouldDisplay() {
 ```
 
 ### 3. Create/Update Page Objects
-Implement page objects in `src\test\java\com\automation\pages`:
+Implement page objects in `src/test/java/com/automation/pages/` and corresponding locators in `src/test/resources/locators/`:
 
 ```java
 public class HomePage extends BasePage {

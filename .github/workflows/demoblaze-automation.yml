@@ -5,13 +5,14 @@ on:
     inputs:
       ref:
         description: 'Branch / Commit'
-        required: true
-        default: 'main'
+        required: false
+        default: ''
       tags:
         description: 'Cucumber Tags (e.g., @smoke, @regression)'
         required: false
         default: '@smoke'
-
+  push:
+    branches: ['qa-agent-*']
   # push:
   #   branches:
   #     - main

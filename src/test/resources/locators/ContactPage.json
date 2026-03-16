@@ -12,8 +12,5 @@
   "contactName": "#recipient-name",
   "message": "#message-text",
   "demoblazeHomePage": "text=Home",
-  "//OLD_modal_header_new_message": "text=New message\n×  // REPLACED by AlertHandlingFixAgent 2026-03-16 15:49:29",
-  "contactModalPopup": "#message-text",
-  "//OLD_contactModalPopup": "text=New message\n          \n            ×  // REPLACED by AlertHandlingFixAgent 2026-03-16 15:57:39",
-  "//OLD_modal_header_sign_up": "text=Sign up\n×  // REPLACED by AlertHandlingFixAgent 2026-03-16 15:57:39"
+  "contactModalPopup": "#message-text"
 }

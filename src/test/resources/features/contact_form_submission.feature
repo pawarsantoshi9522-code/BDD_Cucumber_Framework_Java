@@ -1,5 +1,6 @@
 Feature: Contact Form Submission
 @contact
+
 Scenario: Successful submission of contact form with valid fields
   When User clicks on "Contact" link
   Then the Contact Modal Popup is visible

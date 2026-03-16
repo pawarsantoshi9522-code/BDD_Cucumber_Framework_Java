@@ -1,61 +1,80 @@
 package com.automation.pages;
 
-
 public class ContactPage extends BasePage {
 
-    public void clickContactLink() {
-        click("ContactPage.contactLink");
+    public ContactPage() {
+        super();
     }
 
-    public void waitForContactModalToAppear() {
-        waitForVisible("ContactPage.contactModal");
+    private static String _lastAlertMessage = "";
+
+    public void clickContact() {
+        click("ContactPage.contact");
     }
 
-    public void enterEmail(String email) {
-        fill("ContactPage.contactEmailField", email);
+    public boolean isContactModalPopupDisplayed() {
+        return isVisible("ContactPage.contactModalPopup");
     }
 
-    public void enterName(String name) {
-        fill("ContactPage.contactNameField", name);
+    public void enterContactEmail(String value) {
+        fill("ContactPage.contactEmail", value);
     }
 
-    public void enterMessage(String message) {
-        fill("ContactPage.messageField", message);
+    public String getContactEmailValue() {
+        return getValue("ContactPage.contactEmail");
     }
 
-    public void clickSendButton() {
-        click("ContactPage.sendMessageButton");
+    public void enterContactName(String value) {
+        fill("ContactPage.contactName", value);
     }
 
-    public void clickCloseButton() {
-        click("ContactPage.closeButton");
+    public String getContactNameValue() {
+        return getValue("ContactPage.contactName");
     }
 
-    public boolean isContactModalVisible() {
-        return isVisible("ContactPage.contactModal");
+    public void enterMessage(String value) {
+        fill("ContactPage.message", value);
     }
 
-    public boolean areAllFieldsPopulated() {
-        String email = getValue("ContactPage.contactEmailField");
-        String name = getValue("ContactPage.contactNameField");
-        String message = getValue("ContactPage.messageField");
-        return email != null && !email.isEmpty() && 
-               name != null && !name.isEmpty() && 
-               message != null && !message.isEmpty();
+    public String getMessageValue() {
+        return getValue("ContactPage.message");
     }
 
-    public boolean isSuccessAlertPresent() {
-        try {
-            waitForVisible("ContactPage.successAlert");
-            return true;
-        } catch (Exception e) {
-            return false;
-        }
-    }
+    public void clickSendMessage() {
+        _lastAlertMessage = "";
 
-    public void handleSuccessAlert() {
         page.onceDialog(dialog -> {
+
+            _lastAlertMessage = dialog.message();
+
             dialog.accept();
+
         });
+
+        click("ContactPage.sendMessage");
+    }
+
+    public boolean isContactModalPopupNotDisplayed() {
+        return !isVisible("ContactPage.contactModalPopup");
+    }
+
+    public boolean isDemoblazeHomePageDisplayed() {
+        return isVisible("ContactPage.demoblazeHomePage");
+    }
+
+    public String getAlertText() {
+        return _lastAlertMessage;
+    }
+
+    public void acceptAlert() {
+        // Dialog already handled by onceDialog listener in step definition
+    }
+
+    public void dismissAlert() {
+        // Dialog already handled by onceDialog listener in step definition
+    }
+
+    public void waitForVisible() {
+        // TODO: implement waitForVisible
     }
 }

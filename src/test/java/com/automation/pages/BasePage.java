@@ -30,7 +30,7 @@ public abstract class BasePage {
         return page.isVisible(resolve(locatorKey));
     }
 
-    protected void waitForVisible(String locatorKey) {
+    public void waitForVisible(String locatorKey) {
         page.waitForSelector(resolve(locatorKey));
     }
 

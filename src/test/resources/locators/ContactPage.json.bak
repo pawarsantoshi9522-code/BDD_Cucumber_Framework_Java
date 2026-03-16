@@ -1,0 +1,20 @@
+{
+  "contact": "text=Contact",
+  "modal_title_new_message": "#exampleModalLabel",
+  "modal_header_new_message": ".modal.show",
+  "input_label_contact_email": "text=Contact Email:",
+  "input_label_contact_name": "text=Contact Name:",
+  "input_label_message": "text=Message:",
+  "button_0": "text=×",
+  "button_close": "text=Close",
+  "sendMessage": "text=Send message",
+  "contactEmail": "#recipient-email",
+  "contactName": "#recipient-name",
+  "message": "#message-text",
+  "demoblazeHomePage": ".navbar-brand, #navbarExample",
+  "//OLD_modal_header_new_message": "text=New message\n×  // REPLACED by AlertHandlingFixAgent 2026-03-16 15:49:29",
+  "contactModalPopup": ".modal.show",
+  
+  "//OLD_contactModalPopup": "text=New message\n          \n            ×  // REPLACED by AlertHandlingFixAgent 2026-03-16 15:57:39",
+  "//OLD_modal_header_sign_up": "text=Sign up\n×  // REPLACED by AlertHandlingFixAgent 2026-03-16 15:57:39"
+}

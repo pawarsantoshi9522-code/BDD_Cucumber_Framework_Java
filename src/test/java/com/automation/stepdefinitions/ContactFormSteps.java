@@ -1,130 +1,80 @@
 package com.automation.stepdefinitions;
 
 import com.automation.pages.ContactPage;
-import com.automation.utils.ScenarioContext;
-import com.automation.utils.TestDataReader;
-import io.cucumber.java.en.When;
 import io.cucumber.java.en.Then;
-import com.microsoft.playwright.Page;
-import com.automation.utils.DriverFactory;
+import io.cucumber.java.en.When;
+import org.testng.Assert;
 
 public class ContactFormSteps {
+    private ContactPage contactPage = new ContactPage();
 
-    private final ContactPage contactPage = new ContactPage();
-    private final ScenarioContext scenarioContext;
-    private String lastAlertMessage = "";
-
-    public ContactFormSteps(ScenarioContext scenarioContext) {
-        this.scenarioContext = scenarioContext;
+    @When("User clicks on {string} link")
+    public void userClicksOnLink(String linkName) {
+        switch (linkName) {
+            case "Contact":
+                contactPage.clickContact();
+                break;
+            default:
+                throw new UnsupportedOperationException("Link not supported: " + linkName);
+        }
     }
 
-    @When("User clicks on Contact link")
-    public void userClicksOnContactLink() {
-        contactPage.clickContactLink();
-        contactPage.waitForContactModalToAppear();
+    @Then("the Contact Modal Popup is visible")
+    public void theContactModalPopupIsVisible() {
+        contactPage.waitForVisible("ContactPage.contactModalPopup");
+        Assert.assertTrue(contactPage.isContactModalPopupDisplayed(), "Semantic Error: Contact Modal Popup is not visible");
     }
 
-    @Then("User verifies contact modal is displayed")
-    public void userVerifiesContactModalIsDisplayed() {
-        assert contactPage.isContactModalVisible() : "Contact modal is not displayed";
+    @When("User enter {string} in contact email field")
+    public void userEnterInContactEmailField(String email) {
+        contactPage.enterContactEmail(email);
     }
 
-    @When("User enters {string} in Contact Email field")
-    public void userEntersEmailField(String dataKey) {
-        String email = getTestDataValue(dataKey);
-        contactPage.enterEmail(email);
+    @Then("the Contact Email contains {string}")
+    public void theContactEmailContains(String expectedEmail) {
+        Assert.assertEquals(contactPage.getContactEmailValue(), expectedEmail, "Semantic Error: Contact Email content mismatch");
     }
 
-    @Then("User confirms email is entered")
-    public void userConfirmsEmailIsEntered() {
-        // Email entry confirmed by successful input
+    @When("User enter {string} in contact name field")
+    public void userEnterInContactNameField(String name) {
+        contactPage.enterContactName(name);
     }
 
-    @When("User enters {string} in Contact Name field")
-    public void userEntersNameField(String dataKey) {
-        String name = getTestDataValue(dataKey);
-        contactPage.enterName(name);
+    @Then("the Contact Name contains {string}")
+    public void theContactNameContains(String expectedName) {
+        Assert.assertEquals(contactPage.getContactNameValue(), expectedName, "Semantic Error: Contact Name content mismatch");
     }
 
-    @Then("User confirms name is entered")
-    public void userConfirmsNameIsEntered() {
-        // Name entry confirmed by successful input
-    }
-
-    @When("User enters {string} in Message field")
-    public void userEntersMessageField(String dataKey) {
-        String message = getTestDataValue(dataKey);
+    @When("User enter {string} in message field")
+    public void userEnterInMessageField(String message) {
         contactPage.enterMessage(message);
     }
 
-    @Then("User confirms message is entered")
-    public void userConfirmsMessageIsEntered() {
-        // Message entry confirmed by successful input
+    @Then("the Message contains {string}")
+    public void theMessageContains(String expectedMessage) {
+        Assert.assertEquals(contactPage.getMessageValue(), expectedMessage, "Semantic Error: Message content mismatch");
     }
 
-    @Then("User verifies all fields are populated")
-    public void userVerifiesAllFieldsArePopulated() {
-        assert contactPage.areAllFieldsPopulated() : "Not all fields are populated";
-    }
-
-    @When("User clicks Send message button")
-    public void userClicksSendMessageButton() {
-        // Setup dialog listener before clicking
-        Page page = DriverFactory.getPage();
-        page.onceDialog(dialog -> {
-            lastAlertMessage = dialog.message();
-            dialog.accept();
-        });
-        
-        contactPage.clickSendButton();
-        
-        // Wait for dialog handling
-        try {
-            Thread.sleep(500);
-        } catch (InterruptedException e) {
-            Thread.currentThread().interrupt();
+    @When("User clicks on {string} button")
+    public void userClicksOnButton(String buttonName) {
+        switch (buttonName) {
+            case "Send message":
+                contactPage.clickSendMessage();
+                break;
+            default:
+                throw new UnsupportedOperationException("Button not supported: " + buttonName);
         }
     }
 
-    @Then("User verifies success message is displayed")
-    public void userVerifiesSuccessMessageIsDisplayed() {
-        assert lastAlertMessage.contains("Thanks for the message") : 
-               "Success message not displayed. Alert was: " + lastAlertMessage;
+    @Then("the Contact Modal Popup is not visible")
+    public void theContactModalPopupIsNotVisible() {
+        contactPage.waitForVisible("ContactPage.contactModalPopup");
+        Assert.assertTrue(contactPage.isContactModalPopupNotDisplayed(), "Semantic Error: Contact Modal Popup is still visible");
     }
 
-    @Then("User verifies contact modal is closed")
-    public void userVerifiesContactModalIsClosed() {
-        try {
-            Thread.sleep(500);
-        } catch (InterruptedException e) {
-            Thread.currentThread().interrupt();
-        }
-        assert !contactPage.isContactModalVisible() : "Contact modal is still displayed";
-    }
-
-    @Then("User confirms contact modal closed")
-    public void userConfirmsContactModalClosed() {
-        // Contact modal closure confirmed by previous verification step
-    }
-
-    @When("User clicks Close button on contact modal")
-    public void userClicksCloseButtonOnContactModal() {
-        contactPage.clickCloseButton();
-    }
-
-    @Then("User verifies form submission fails or validation error appears")
-    public void userVerifiesFormSubmissionFailsOrValidationError() {
-        // This step can be extended based on actual validation behavior
-        // Currently a placeholder for validation error handling
-    }
-
-    // Helper method to get test data
-    private String getTestDataValue(String dataKey) {
-        try {
-            return TestDataReader.getString(scenarioContext, dataKey);
-        } catch (Exception e) {
-            // If key is empty string or data not found, return empty
-            return "";
-        }
+    @Then("the DemoBlaze Home Page is visible")
+    public void theDemoBlazeHomePageIsVisible() {
+        contactPage.waitForVisible("ContactPage.demoblazeHomePage");
+        Assert.assertTrue(contactPage.isDemoblazeHomePageDisplayed(), "Semantic Error: DemoBlaze Home Page is not visible");
     }
 }

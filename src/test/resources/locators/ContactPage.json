@@ -1,16 +1,16 @@
 {
   "contact": "a.nav-link:has-text('Contact')",
   "modal_title_new_message": "#exampleModalLabel",
-  "modal_header_new_message": "#message-text",
+  "modal_header_new_message": ".modal.show",
   "input_label_contact_email": "text=Contact Email:",
   "input_label_contact_name": "text=Contact Name:",
   "input_label_message": "text=Message:",
   "button_0": "text=×",
   "button_close": "text=Close",
-  "sendMessage": "text=Send message",
+  "sendmessage": "text=Send message",
   "contactEmail": "#recipient-email",
   "contactName": "#recipient-name",
   "message": "#message-text",
-  "demoblazeHomePage": "text=Home",
-  "contactModalPopup": "#message-text"
+  "home": "text=Home",
+  "//OLD_modal_header_new_message": "text=New message\n×  // REPLACED by AlertHandlingFixAgent 2026-03-18 10:08:02"
 }

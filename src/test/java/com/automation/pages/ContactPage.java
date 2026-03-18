@@ -13,7 +13,7 @@ public class ContactPage extends BasePage {
     }
 
     public boolean isContactModalPopupDisplayed() {
-        return isVisible("ContactPage.contactModalPopup");
+        return isVisible("ContactPage.modal_title_new_message");
     }
 
     public void enterContactEmail(String value) {
@@ -41,25 +41,11 @@ public class ContactPage extends BasePage {
     }
 
     public void clickSendMessage() {
-        _lastAlertMessage = "";
-
-        page.onceDialog(dialog -> {
-
-            _lastAlertMessage = dialog.message();
-
-            dialog.accept();
-
-        });
-
-        click("ContactPage.sendMessage");
-    }
-
-    public boolean isContactModalPopupNotDisplayed() {
-        return !isVisible("ContactPage.contactModalPopup");
+        click("ContactPage.sendmessage");
     }
 
     public boolean isDemoblazeHomePageDisplayed() {
-        return isVisible("ContactPage.demoblazeHomePage");
+        return isVisible("ContactPage.home");
     }
 
     public String getAlertText() {

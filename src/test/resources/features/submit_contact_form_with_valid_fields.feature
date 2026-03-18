@@ -1,14 +1,13 @@
-Feature: Contact Form Submission
+Feature: Submit Contact Form with Valid Fields
 @contact
-
-Scenario: Successful submission of contact form with valid fields
+Scenario: Submit contact form with valid input
   When User clicks on "Contact" link
   Then the Contact Modal Popup is visible
   When User enter "testuser@gmail.com" in contact email field
-  Then the Contact Email contains "testuser@gmail.com"
+  Then the Contact Email equals "testuser@gmail.com"
   When User enter "John Doe" in contact name field
-  Then the Contact Name contains "John Doe"
+  Then the Contact Name equals "John Doe"
   When User enter "I want more information about your products." in message field
-  Then the Message contains "I want more information about your products."
+  Then the Message equals "I want more information about your products."
   When User clicks on "Send message" button
-  Then the DemoBlaze Home Page is visible
+  Then the Demoblaze Home Page is visible

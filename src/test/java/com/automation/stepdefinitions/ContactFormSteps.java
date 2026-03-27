@@ -1,30 +1,29 @@
 package com.automation.stepdefinitions;
 
-import static org.testng.Assert.assertEquals;
-import static org.testng.Assert.assertTrue;
-
-import com.automation.pages.ContactPage;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+import com.automation.pages.ContactPage;
+import org.testng.Assert;
 
 public class ContactFormSteps {
     private ContactPage contactPage = new ContactPage();
 
     @When("User clicks on {string} link")
-    public void userClicksOnLink(String linkText) {
-        switch (linkText) {
+    public void userClicksOnLink(String link) {
+        switch (link) {
             case "Contact":
                 contactPage.clickContact();
                 break;
             default:
-                throw new IllegalArgumentException("Unexpected link text: " + linkText);
+                throw new IllegalArgumentException("No action defined for link: " + link);
         }
     }
 
     @Then("the Contact Modal Popup is visible")
     public void theContactModalPopupIsVisible() {
+        // Wait for the contact modal popup to be visible
         contactPage.waitForVisible("ContactPage.modal_title_new_message");
-        assertTrue(contactPage.isContactModalPopupDisplayed(), "Semantic Error: Contact Modal Popup is not visible");
+        Assert.assertTrue(contactPage.isContactModalPopupDisplayed(), "Semantic Error: Contact Modal Popup is not visible");
     }
 
     @When("User enter {string} in contact email field")
@@ -32,9 +31,9 @@ public class ContactFormSteps {
         contactPage.enterContactEmail(email);
     }
 
-    @Then("the Contact Email equals {string}")
-    public void theContactEmailEquals(String expectedEmail) {
-        assertEquals(contactPage.getContactEmailValue(), expectedEmail, "Semantic Error: Contact Email does not match");
+    @Then("the Contact Email contains {string}")
+    public void theContactEmailContains(String expectedEmail) {
+        Assert.assertEquals(contactPage.getContactEmailValue(), expectedEmail, "Semantic Error: Contact Email value mismatch");
     }
 
     @When("User enter {string} in contact name field")
@@ -42,9 +41,9 @@ public class ContactFormSteps {
         contactPage.enterContactName(name);
     }
 
-    @Then("the Contact Name equals {string}")
-    public void theContactNameEquals(String expectedName) {
-        assertEquals(contactPage.getContactNameValue(), expectedName, "Semantic Error: Contact Name does not match");
+    @Then("the Contact Name contains {string}")
+    public void theContactNameContains(String expectedName) {
+        Assert.assertEquals(contactPage.getContactNameValue(), expectedName, "Semantic Error: Contact Name value mismatch");
     }
 
     @When("User enter {string} in message field")
@@ -52,25 +51,26 @@ public class ContactFormSteps {
         contactPage.enterMessage(message);
     }
 
-    @Then("the Message equals {string}")
-    public void theMessageEquals(String expectedMessage) {
-        assertEquals(contactPage.getMessageValue(), expectedMessage, "Semantic Error: Message does not match");
+    @Then("the Message contains {string}")
+    public void theMessageContains(String expectedMessage) {
+        Assert.assertEquals(contactPage.getMessageValue(), expectedMessage, "Semantic Error: Message value mismatch");
     }
 
     @When("User clicks on {string} button")
-    public void userClicksOnButton(String buttonText) {
-        switch (buttonText) {
+    public void userClicksOnButton(String button) {
+        switch (button) {
             case "Send message":
                 contactPage.clickSendMessage();
                 break;
             default:
-                throw new IllegalArgumentException("Unexpected button text: " + buttonText);
+                throw new IllegalArgumentException("No action defined for button: " + button);
         }
     }
 
-    @Then("the Demoblaze Home Page is visible")
-    public void theDemoblazeHomePageIsVisible() {
+    @Then("the DemoBlaze Home Page is visible")
+    public void theDemoBlazeHomePageIsVisible() {
+        // Wait for the DemoBlaze home page to be visible
         contactPage.waitForVisible("ContactPage.home");
-        assertTrue(contactPage.isDemoblazeHomePageDisplayed(), "Semantic Error: Demoblaze Home Page is not visible");
+        Assert.assertTrue(contactPage.isDemoblazeHomePageDisplayed(), "Semantic Error: DemoBlaze Home Page is not visible");
     }
 }

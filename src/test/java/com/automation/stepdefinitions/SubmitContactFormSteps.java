@@ -1,27 +1,26 @@
 package com.automation.stepdefinitions;
 
+import com.automation.pages.ContactPage;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
-import com.automation.pages.ContactPage;
 import org.testng.Assert;
 
-public class ContactFormSteps {
+public class SubmitContactFormSteps {
     private ContactPage contactPage = new ContactPage();
 
     @When("User clicks on {string} link")
-    public void userClicksOnLink(String link) {
-        switch (link) {
+    public void userClicksOnLink(String linkText) {
+        switch (linkText) {
             case "Contact":
                 contactPage.clickContact();
                 break;
             default:
-                throw new IllegalArgumentException("No action defined for link: " + link);
+                throw new IllegalArgumentException("Unexpected link text: " + linkText);
         }
     }
 
     @Then("the Contact Modal Popup is visible")
     public void theContactModalPopupIsVisible() {
-        // Wait for the contact modal popup to be visible
         contactPage.waitForVisible("ContactPage.modal_title_new_message");
         Assert.assertTrue(contactPage.isContactModalPopupDisplayed(), "Semantic Error: Contact Modal Popup is not visible");
     }
@@ -31,9 +30,9 @@ public class ContactFormSteps {
         contactPage.enterContactEmail(email);
     }
 
-    @Then("the Contact Email contains {string}")
-    public void theContactEmailContains(String expectedEmail) {
-        Assert.assertEquals(contactPage.getContactEmailValue(), expectedEmail, "Semantic Error: Contact Email value mismatch");
+    @Then("the Contact Email equals {string}")
+    public void theContactEmailEquals(String expectedEmail) {
+        Assert.assertEquals(contactPage.getContactEmailValue(), expectedEmail, "Semantic Error: Contact Email mismatch");
     }
 
     @When("User enter {string} in contact name field")
@@ -41,9 +40,9 @@ public class ContactFormSteps {
         contactPage.enterContactName(name);
     }
 
-    @Then("the Contact Name contains {string}")
-    public void theContactNameContains(String expectedName) {
-        Assert.assertEquals(contactPage.getContactNameValue(), expectedName, "Semantic Error: Contact Name value mismatch");
+    @Then("the Contact Name equals {string}")
+    public void theContactNameEquals(String expectedName) {
+        Assert.assertEquals(contactPage.getContactNameValue(), expectedName, "Semantic Error: Contact Name mismatch");
     }
 
     @When("User enter {string} in message field")
@@ -51,25 +50,24 @@ public class ContactFormSteps {
         contactPage.enterMessage(message);
     }
 
-    @Then("the Message contains {string}")
-    public void theMessageContains(String expectedMessage) {
-        Assert.assertEquals(contactPage.getMessageValue(), expectedMessage, "Semantic Error: Message value mismatch");
+    @Then("the Message equals {string}")
+    public void theMessageEquals(String expectedMessage) {
+        Assert.assertEquals(contactPage.getMessageValue(), expectedMessage, "Semantic Error: Message content mismatch");
     }
 
     @When("User clicks on {string} button")
-    public void userClicksOnButton(String button) {
-        switch (button) {
+    public void userClicksOnButton(String buttonText) {
+        switch (buttonText) {
             case "Send message":
                 contactPage.clickSendMessage();
                 break;
             default:
-                throw new IllegalArgumentException("No action defined for button: " + button);
+                throw new IllegalArgumentException("Unexpected button text: " + buttonText);
         }
     }
 
     @Then("the DemoBlaze Home Page is visible")
     public void theDemoBlazeHomePageIsVisible() {
-        // Wait for the DemoBlaze home page to be visible
         contactPage.waitForVisible("ContactPage.home");
         Assert.assertTrue(contactPage.isDemoblazeHomePageDisplayed(), "Semantic Error: DemoBlaze Home Page is not visible");
     }

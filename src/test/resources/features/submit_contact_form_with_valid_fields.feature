@@ -1,6 +1,6 @@
 Feature: Submit Contact Form with Valid Fields
 @contact
-Scenario: Submit contact form with valid data
+Scenario: Successful submission of contact form with valid inputs
   When User clicks on "Contact" link
   Then the Contact Modal Popup is visible
   When User enter "testuser@gmail.com" in contact email field

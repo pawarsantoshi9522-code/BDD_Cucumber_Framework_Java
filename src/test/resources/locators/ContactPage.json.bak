@@ -7,10 +7,10 @@
   "input_label_message": "text=Message:",
   "button_0": "text=×",
   "button_close": "text=Close",
-  "sendmessage": "text=Send message",
+  "button_send_message": "text=Send message",
   "contactEmail": "#recipient-email",
   "contactName": "#recipient-name",
   "message": "#message-text",
-  "home": "text=Home",
-  "//OLD_modal_header_new_message": "text=New message\n×  // REPLACED by AlertHandlingFixAgent 2026-03-28 10:19:49"
+  "demoblazeHomePage": "text=Home",
+  "//OLD_modal_header_new_message": "text=New message\n×  // REPLACED by AlertHandlingFixAgent 2026-04-02 15:42:13"
 }

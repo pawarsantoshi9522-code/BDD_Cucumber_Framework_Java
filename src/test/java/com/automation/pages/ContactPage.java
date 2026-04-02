@@ -41,11 +41,11 @@ public class ContactPage extends BasePage {
     }
 
     public void clickSendMessage() {
-        click("ContactPage.sendmessage");
+        click("ContactPage.button_send_message");
     }
 
     public boolean isDemoblazeHomePageDisplayed() {
-        return isVisible("ContactPage.home");
+        return isVisible("ContactPage.demoblazeHomePage");
     }
 
     public String getAlertText() {

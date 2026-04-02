@@ -1,21 +1,21 @@
 package com.automation.stepdefinitions;
 
 import com.automation.pages.ContactPage;
-import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+import io.cucumber.java.en.Then;
 import org.testng.Assert;
 
-public class SubmitContactFormSteps {
+public class ContactFormSteps {
     private ContactPage contactPage = new ContactPage();
 
     @When("User clicks on {string} link")
-    public void userClicksOnLink(String linkText) {
-        switch (linkText) {
+    public void userClicksOnLink(String link) {
+        switch (link) {
             case "Contact":
                 contactPage.clickContact();
                 break;
             default:
-                throw new IllegalArgumentException("Unexpected link text: " + linkText);
+                throw new IllegalArgumentException("Unsupported link: " + link);
         }
     }
 
@@ -32,7 +32,8 @@ public class SubmitContactFormSteps {
 
     @Then("the Contact Email equals {string}")
     public void theContactEmailEquals(String expectedEmail) {
-        Assert.assertEquals(contactPage.getContactEmailValue(), expectedEmail, "Semantic Error: Contact Email mismatch");
+        String actualEmail = contactPage.getContactEmailValue();
+        Assert.assertEquals(actualEmail, expectedEmail, "Semantic Error: Contact Email mismatch");
     }
 
     @When("User enter {string} in contact name field")
@@ -42,7 +43,8 @@ public class SubmitContactFormSteps {
 
     @Then("the Contact Name equals {string}")
     public void theContactNameEquals(String expectedName) {
-        Assert.assertEquals(contactPage.getContactNameValue(), expectedName, "Semantic Error: Contact Name mismatch");
+        String actualName = contactPage.getContactNameValue();
+        Assert.assertEquals(actualName, expectedName, "Semantic Error: Contact Name mismatch");
     }
 
     @When("User enter {string} in message field")
@@ -52,23 +54,24 @@ public class SubmitContactFormSteps {
 
     @Then("the Message equals {string}")
     public void theMessageEquals(String expectedMessage) {
-        Assert.assertEquals(contactPage.getMessageValue(), expectedMessage, "Semantic Error: Message content mismatch");
+        String actualMessage = contactPage.getMessageValue();
+        Assert.assertEquals(actualMessage, expectedMessage, "Semantic Error: Message content mismatch");
     }
 
     @When("User clicks on {string} button")
-    public void userClicksOnButton(String buttonText) {
-        switch (buttonText) {
+    public void userClicksOnButton(String button) {
+        switch (button) {
             case "Send message":
                 contactPage.clickSendMessage();
                 break;
             default:
-                throw new IllegalArgumentException("Unexpected button text: " + buttonText);
+                throw new IllegalArgumentException("Unsupported button: " + button);
         }
     }
 
     @Then("the DemoBlaze Home Page is visible")
     public void theDemoBlazeHomePageIsVisible() {
-        contactPage.waitForVisible("ContactPage.home");
+        contactPage.waitForVisible("ContactPage.button_close");
         Assert.assertTrue(contactPage.isDemoblazeHomePageDisplayed(), "Semantic Error: DemoBlaze Home Page is not visible");
     }
 }

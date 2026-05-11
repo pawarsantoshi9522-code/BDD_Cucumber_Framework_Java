@@ -52,6 +52,53 @@
       "selector": "//button[normalize-space()='Edit']",
       "type": "button"
     },
+
+    "projectname":
+    {
+        "selector":"//input[@placeholder='Type for hints...']"
+    
+      },
+      "dropdownsuggestion":
+    {
+      "selector": "//div[@role='option' and contains(normalize-space(.)",
+      "type": "dropdownOption"      
+    },
+     "list":
+     {
+      "selector":"//div[@role='listbox']"
+     },
+     "roleOpt":
+     {
+      "selector": "//div[@role='option']"
+     },
+     "optionselect":{
+     "selector": "//div[@role='option']//span[normalize-space()="
+     },
+      "activity":
+      {
+       "selector":"//div[@class='oxd-select-text-input' and text()='Bug Fixes']"
+       },
+
+       "23mon":
+       {
+          "selector":"(//input[@autocomplete='off'])[1]"
+       },
+
+       "24Tue":
+       {
+        "selector":"(//input[@autocomplete='off'])[2]"
+       },
+
+       "button":
+       {
+        "selector":"//button[normalize-space()='Save']"
+       },
+       "toast":
+    {
+      "selector": "//p[contains(@class,'oxd-text--toast-message') and contains(.,'Successfully')]"
+    },
+
+
     "Cancelbutton" :{
       "selector": "//button[contains(@class,'oxd-button') and normalize-space()='Cancel']",
       "type": "button"

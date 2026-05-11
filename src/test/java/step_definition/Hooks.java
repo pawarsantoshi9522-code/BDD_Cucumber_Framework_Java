@@ -74,6 +74,8 @@ private static final ThreadLocal<Playwright> tlPlaywright = new ThreadLocal<>();
         options1.setViewportSize(null);
        }
        log.info("Starting browser: {}", ConfigReader.getBrowserName());
+        log.info("Headless mode (effective): {}", ConfigReader.isHeadless());
+        log.info("SlowMo setting: {} ms", ConfigReader.getSlowMo());
 
         BrowserContext context = browser.newContext(options1);
         tlContext.set(context);
@@ -160,3 +162,6 @@ private static final ThreadLocal<Playwright> tlPlaywright = new ThreadLocal<>();
         }
 
 }
+
+
+

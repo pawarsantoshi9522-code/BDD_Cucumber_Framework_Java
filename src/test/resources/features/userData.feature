@@ -27,11 +27,11 @@ Background:
   When user enter created second User_name and click search button "<username>"
   Then User_name is displayed in the System_user list 
 
-
+  
   Examples:
-  | UserRole | EmployeeName       | status   | username    | password   | confirmpassword  |
-  | Admin    | joker john selvam  | Enabled  | doeadmin    | welcome123 | welcome123       |
-  | ESS      | joker john selvam  | Disabled | thomasuser  | welcome456 | welcome456       |
+  | UserRole | EmployeeName       | status   | username    | password    | confirmpassword  | 
+  | Admin    | joker john selvam  | Enabled  | doeadmin    | welcome123  | welcome123       |       
+  | ESS      | joker john selvam  | Disabled | thomasuser  | welcome456  | welcome456       |              
 
 @regression3
   Scenario: TC010 - Edit user details
@@ -83,3 +83,6 @@ Scenario: TC012 - Add duplicate username
     Examples:
   | UserRole | EmployeeName          | status   | username   |  
   | ESS      | Test Automation User  | Enabled  | doeadmin   |
+
+
+

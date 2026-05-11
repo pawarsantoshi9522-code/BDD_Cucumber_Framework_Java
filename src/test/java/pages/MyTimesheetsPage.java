@@ -3,6 +3,7 @@ package pages;
 import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
 import com.microsoft.playwright.options.WaitForSelectorState;
+import com.microsoft.playwright.options.WaitUntilState;
 import utils.LocatorReader;
 import utils.TestDataReader;
 import utils.ScreenshotUtils;
@@ -17,6 +18,7 @@ private static final Logger log = LoggerUtil.getLogger(MyTimesheetsPage.class);
 
     private final Page page;
     private final TestDataReader testData;
+    
 
     public MyTimesheetsPage(Page page) {
         this.page = page;
@@ -111,11 +113,19 @@ private static final Logger log = LoggerUtil.getLogger(MyTimesheetsPage.class);
         
         safeClick(editBtn);
 
+        // Wait for navigation to edit page (URL) first, then ensure Cancel button is visible
+        try {
+            page.waitForURL("**/editTimesheet**", new Page.WaitForURLOptions().setTimeout(30000));
+        } catch (Exception e) {
+            log.warn("waitForURL for editTimesheet did not complete: {}", e.getMessage());
+        }
 
-        page.waitForSelector(editBtn, 
-                new Page.WaitForSelectorOptions()
-                        .setState(WaitForSelectorState.VISIBLE)
-                        .setTimeout(80000));
+        String cancel = LocatorReader.getLocator("locatortimesheet","timesheet", "Cancelbutton", "selector");
+        log.debug("Current URL before waiting for Cancel: {}", page.url());
+        page.waitForSelector(cancel,
+            new Page.WaitForSelectorOptions()
+                .setState(WaitForSelectorState.VISIBLE)
+                .setTimeout(10000));
 
        String url = page.url();
        log.info("Current URL after clicking Edit: {}", url);
@@ -127,17 +137,13 @@ private static final Logger log = LoggerUtil.getLogger(MyTimesheetsPage.class);
         ScreenshotUtils.captureScreenshot(page, "Edit_Button_Clicked");
     }
 
-    public void clickCancelButton()
+   public void clickCancelButton()
     {
         log.info("Clicking Cancel button");
         String cancelBtn = LocatorReader.getLocator("locatortimesheet","timesheet", "Cancelbutton", "selector");
         safeClick(cancelBtn);
 
-        page.waitForSelector(cancelBtn, 
-                new Page.WaitForSelectorOptions()
-                        .setState(WaitForSelectorState.VISIBLE)
-                        .setTimeout(80000));
-
+        
         
          String url = page.url();
           log.info("Current URL after clicking Cancel: {}", url);

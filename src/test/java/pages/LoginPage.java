@@ -24,6 +24,8 @@ public class LoginPage {
     public LoginPage(Page page) {
         this.page = page;
         this.testData = new TestDataReader("Testdata/timesheetData.json");
+        //create object of testdatareader class and loads test data from the Json file. 
+        // Object stored in this.testdata so that test data can be accessed througout the class
          log.info("LoginPage object initialized");
     }
  private void waitVisible(String selector) {

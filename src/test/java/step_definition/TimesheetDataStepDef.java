@@ -128,17 +128,20 @@ public class TimesheetDataStepDef {
        System.out.println("Timesheet page should be displayed");
 
     }
-    @When("User click on Cancel button")
+
+   @When("User click on Cancel button")
   public void user_click_on_cancel_button() 
   {
     myTimesheetsPage.clickCancelButton();
   }
 
-  @Then("My Timesheet page is displayed")
+    @Then("My Timesheet page is displayed")
   public void my_timesheet_page_is_displayed() 
   {
     System.out.println("My Timesheet page should be displayed");
   }
+      
+    
 
   @Given("user is on dashbrd page")
   public void user_is_on_dashbrd_page() 

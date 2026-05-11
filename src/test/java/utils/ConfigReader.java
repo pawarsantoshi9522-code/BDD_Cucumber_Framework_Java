@@ -27,12 +27,20 @@ public class ConfigReader {
     }
 
     public static String getBrowserName() {
+        // allow overriding browser name via system property 'browser.name'
+        String override = System.getProperty("browser.name");
+        if (override != null && !override.isEmpty()) return override;
         return config.getAsJsonObject("browser")
                      .get("name")
                      .getAsString();
     }
 
     public static boolean isHeadless() {
+        // allow overriding headless mode via system property 'headless'
+        String override = System.getProperty("headless");
+        if (override != null && !override.isEmpty()) {
+            return Boolean.parseBoolean(override);
+        }
         return config.getAsJsonObject("browser")
                      .get("headless")
                      .getAsBoolean();
